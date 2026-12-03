@@ -1,114 +1,149 @@
 <div align="center">
 
-<img src="docs/icon.png" width="128" height="128" alt="Icona di Henge X">
+<img src="ios/Henge/Assets.xcassets/AppIcon.appiconset/Icon-Default.png" width="140" height="140" alt="Icona di Henge X">
 
 # Henge X
 
-**macOS su iPhone e iPad, senza jailbreak, senza Mac e senza PC.**
-Si installa direttamente sul telefono, dai server di Apple.
+**macOS su iPhone e iPad. Senza jailbreak, senza Mac, senza PC.**
 
-`com.iamgasgass.hengex` · iOS 17+ · chip A14 / M1 o successivo · licenza GPL
+[Henge](https://github.com/Leviidev/Henge) di Leviidev, migliorato e ottimizzato per girare meglio
+anche sugli iPhone meno recenti.
+
+`com.iamgasgass.hengex` · iOS 17+ · chip A14 / M1 o successivo · Xcode 27.2 · licenza GPL-2.0-or-later
 
 </div>
 
 ---
 
-> **In una riga:** Henge X è la copia di [WindowsiOS X](https://github.com/iamgasgass/actionsrunner-builds/tree/claude/nice-johnson-xmx741) (branch
-> `claude/nice-johnson-xmx741` di `iamgasgass/actionsrunner-builds`) in cui **Windows 11 è sostituito da macOS** in ogni sua parte: sistema ospite,
-> installazione, tastiera, scorciatoie, icona, nomi. Il motore che fa girare macOS è quello di
-> [Henge](https://github.com/Leviidev/Henge) ([branch `henge`](https://github.com/iamgasgass/actionsrunner-builds/tree/henge) di `iamgasgass/actionsrunner-builds`; questo repository è il fork `iamgasgass/Henge-X` di Leviidev/Henge e ne conserva la storia), l'unico che emula la
-> piattaforma *vmapple* su cui macOS per Apple silicon si avvia.
-
 ## Indice
 
 1. [Cos'è](#1-cosè)
-2. [Cosa cambia rispetto a WindowsiOS X](#2-cosa-cambia-rispetto-a-windowsios-x)
+2. [Cosa aggiunge Henge X a Henge](#2-cosa-aggiunge-henge-x-a-henge)
 3. [Dispositivi compatibili](#3-dispositivi-compatibili)
-4. [Installazione passo per passo](#4-installazione-passo-per-passo)
-5. [Come funziona l'installazione sull'iPhone](#5-come-funziona-linstallazione-sulliphone)
-6. [Cartella condivisa e appunti](#6-cartella-condivisa-e-appunti)
-7. [Impostazioni: memoria, vCPU, prestazioni](#7-impostazioni-memoria-vcpu-prestazioni)
-8. [Interfaccia: modalità Laptop e Studio](#8-interfaccia-modalità-laptop-e-studio)
-9. [Aggiornare, reinstallare, migrare](#9-aggiornare-reinstallare-migrare)
-10. [Risoluzione dei problemi](#10-risoluzione-dei-problemi)
+4. [Installazione](#4-installazione)
+5. [Usare il Mac: Laptop e Studio](#5-usare-il-mac-laptop-e-studio)
+6. [Impostazioni](#6-impostazioni)
+7. [Cartella condivisa e appunti](#7-cartella-condivisa-e-appunti)
+8. [Aggiornare, reinstallare, migrare](#8-aggiornare-reinstallare-migrare)
+9. [Risoluzione dei problemi](#9-risoluzione-dei-problemi)
+10. [Come funziona](#10-come-funziona)
 11. [Compilare l'app](#11-compilare-lapp)
 12. [Struttura del repository](#12-struttura-del-repository)
-13. [Cosa è verificato e cosa no](#13-cosa-è-verificato-e-cosa-no)
-14. [Il motore (da Henge)](#14-il-motore-da-henge)
+13. [Cosa è verificato](#13-cosa-è-verificato)
+14. [Icona](#14-icona)
 15. [Crediti e licenze](#15-crediti-e-licenze)
 
 ---
 
 ## 1. Cos'è
 
-Henge X esegue **macOS originale e non modificato** (Ventura, Sonoma, Sequoia, Tahoe, macOS 27) dentro
-un'app iOS. Non usa `Hypervisor.framework` né `Virtualization.framework`, che sugli iPhone non jailbroken non
-ci sono. Usa invece:
+Henge X esegue **macOS originale e non modificato**, da Ventura a macOS 27, dentro un'app per iPhone e iPad.
+macOS si scarica e si installa **direttamente sul dispositivo**, dai server di Apple.
 
-- un **traduttore binario dinamico ARM64 → ARM64** (JIT) con MMU software, scritto per quello che chiede il
-  kernel di macOS (XNU);
-- un **Mac virtuale completo** sul modello della macchina `vmapple` (quella dei Mac virtuali di Apple):
-  boot ROM di Apple (AVPBooter), iBoot, GICv3, PCIe, disco VirtIO, rete, audio, USB con tastiera e
-  **Magic Trackpad 2**, e la **GPU paravirtuale** di Apple, i cui comandi vengono rieseguiti con **Metal**;
-- un'**interfaccia iOS** che fa da MacBook: schermo del Mac sopra, **tastiera Mac e trackpad sotto**.
+Il motore è quello di **[Henge](https://github.com/Leviidev/Henge) di Leviidev**. Gli iPhone non hanno un
+hypervisor, quindi Henge non usa `Hypervisor.framework` né `Virtualization.framework`: fa tutto da sé.
 
-Il JIT richiede un debugger collegato per avere memoria eseguibile (iOS 26/27 con TXM): si attiva con
+- **Traduttore ARM64 → ARM64 (JIT)** con MMU software. Il codice del Mac gira sul processore dell'iPhone quasi
+  così com'è.
+- **Mac virtuale completo**, sul modello della macchina `vmapple` (quella dei Mac virtuali di Apple): boot ROM di
+  Apple, iBoot, disco, rete, audio, USB.
+- **GPU paravirtuale di Apple**, i cui comandi vengono rieseguiti con **Metal**. Safari, Chrome, VS Code e
+  Discord disegnano.
+- **Lo schermo dell'iPhone è un Magic Trackpad 2** per macOS, con i gesti del Mac.
+
+Henge X parte da qui e lo migliora in tre direzioni:
+- **Gira meglio sugli iPhone meno recenti** e con meno memoria: meno lavoro sprecato nel motore, memoria e
+  vCPU adatte al dispositivo, niente chiusure durante l'installazione.
+- **Corregge bug** trovati con una revisione completa del codice e con l'analizzatore statico.
+- **È un portatile in tasca**: in verticale, sotto lo schermo del Mac, c'è il deck di un MacBook con tastiera
+  completa e trackpad.
+
+Il JIT richiede un debugger collegato, perché solo così iOS 26/27 concede memoria eseguibile. Si attiva con
 [StikDebug](https://github.com/StephenDev0/StikDebug), con TrollStore, con un jailbreak o con l'**helper JIT
-integrato** nell'app (iOS 26 o successivo, abbinamento sul dispositivo).
+integrato** (iOS 26 o successivo, abbinamento sul dispositivo, senza computer).
 
-## 2. Cosa cambia rispetto a WindowsiOS X
+## 2. Cosa aggiunge Henge X a Henge
 
-| | WindowsiOS X | **Henge X** |
-| :--- | :--- | :--- |
-| Sistema ospite | Windows 11 Pro ARM64 | **macOS** 13.6 – 27.2 (consigliato **Sequoia 15.6.1**) |
-| Piattaforma virtuale | PC UEFI (EDK2, ACPI, NVMe, xHCI, HDA) | **Mac virtuale `vmapple`** (AVPBooter, iBoot, VirtIO, GPU paravirtuale Apple) |
-| Motore | WindowsiOS (`ammaarreshi/WindowsiOS`) | **Henge** (`Leviidev/Henge`), con le correzioni del [branch `henge`](https://github.com/iamgasgass/actionsrunner-builds/tree/henge) di `iamgasgass/actionsrunner-builds` |
-| Download | ESD dal catalogo Microsoft, HTTP + SHA-1 | **immagine di ripristino (IPSW) dai server Apple**, HTTPS, con ripresa |
-| Installazione | disco WinPE scritto sull'iPhone (wimlib + FatFs), `startnet.cmd`, `unattend.xml` | **ripristino come su un Mac vero**: modalità DFU, `idevicerestore`, firma personalizzata da Apple (TSS) |
-| Firmware | EDK2 di QEMU, incluso nell'app | **boot ROM di Apple scaricata da Apple** all'installazione, verificata con SHA-256, mai inclusa nell'app |
-| Driver di rete | NetKVM + disco "Tools" | **nessuno**: macOS ha già i driver VirtIO |
-| Disco ausiliario | WINIOSTOOLS (D:) | **cartella condivisa** (File › Henge X › Shared ↔ `~/Henge` sul Mac) e **appunti** condivisi |
-| Tastiera del deck | Surface Laptop: Ctrl, Fn, ⊞ Win, Alt | **Magic Keyboard**: fn/🌐, ⌃ control, ⌥ option, ⌘ command |
-| Tasti funzione | Start, Cerca, Esplora file, Edge, Paint… | **Spotlight, Finder, Safari, Terminale, Mission Control, Scrivania…** ([§8](#8-interfaccia-modalità-laptop-e-studio)) |
-| Trackpad | tablet assoluto USB | **Magic Trackpad 2**: i gesti di macOS (2 dita scorre, 3 dita Spaces/Mission Control) |
-| Memoria per l'ospite | 2 – 4,5 GB in base alla RAM | **2 – 8 GB** in base alla RAM, modificabile per ogni Mac |
-| vCPU | 2 – 4 | fino a **core del dispositivo − 1** (massimo 6) |
-| Chip troppo vecchio | messaggio all'avvio | uguale: messaggio chiaro su A13 e precedenti |
-| Interfaccia | verticale = Laptop, orizzontale = Studio | **uguale**, più selettore del deck Laptop / Trackpad / Tastiera |
-| iPhone Duo | sensore cerniera (`UIHingeInteraction`) | **uguale**: piegato a portatile → Laptop |
-| Riga del dispositivo | `IPHONE 14 PRO · 6 GB · 2560 MB / 4 VCPU` | `IPHONE 14 PRO · 6 GB · 3 GB / 5 VCPU` |
-| Firma | firma automatica, bundle ID `com.iamgasgass.windowsiosx` | firma automatica, bundle ID **`com.iamgasgass.hengex`** |
-| Compilazione | GitHub Actions → `WindowsiOS-X.ipa` | GitHub Actions → **`Henge-X.ipa`** e **`Henge-X.tipa`** (TrollStore) |
-| Icona | logo Windows con morso e foglia | **finestra macOS** (barra del titolo, tre "semafori") con morso e foglia |
-| Nome | WindowsiOS X | **Henge X** |
+### Più veloce e leggero, anche sugli iPhone meno recenti
 
-Rispetto a Henge, Henge X aggiunge: il **deck Laptop** con tastiera Mac completa e trackpad, la
-**modalità Studio** con il pulsante per tornare a Laptop, il **sensore cerniera** dell'iPhone Duo, la **riga del
-dispositivo** nella schermata iniziale, il nome, l'icona, il bundle ID, il workflow `build-ipa.yml` e questa
-documentazione in italiano.
+| Miglioramento | Perché conta |
+| :--- | :--- |
+| **Statistiche diagnostiche spente** di default (`HV_STATS=0`) | Erano sempre accese: ogni vCPU scriveva decine di contatori condivisi. Su alcuni accessi lenti alla memoria e sui mancati colpi della cache dei salti c'era una scansione in più delle tabelle delle pagine. |
+| **Niente scritture condivise sui percorsi caldi** | Contatori e registri di debug scritti da tutte le vCPU a ogni passaggio facevano rimbalzare la stessa riga di cache tra i core. Ora si aggiornano solo con statistiche o log attivi. |
+| **Motore compilato per A14** (`-mcpu=apple-a14`, solo `core/` e `devices/`) | Atomiche LSE (CAS, LDADD) al posto dei cicli LDXR/STXR, scheduling per i core Apple. L'app si apre comunque su un iPhone più vecchio e lo dice. |
+| **Memoria del ripristino in base alla RAM** (2 / 3 / 4 GB) | Durante *Write macOS* iOS chiudeva l'app sui dispositivi da 6–8 GB. |
+| **vCPU al massimo core − 1** (massimo 6) | Un core resta a interfaccia, audio e schermo; più vCPU dei core liberi si alternerebbero soltanto. |
+| **Nuovo tentativo con 512 MB in meno** se la memoria del Mac non si riesce a riservare | Il Mac parte invece di fallire. |
+| **Riga del dispositivo** nella schermata *Macs* | Si vede subito cosa riceve un Mac, per esempio `IPHONE 14 PRO · 6 GB · 3 GB / 5 VCPU`. |
+| **Messaggio chiaro su A13 e precedenti** | Al posto di un arresto anomalo. |
+
+### Bug corretti
+
+- **Installazione:**
+  - iOS chiudeva l'app durante *Write macOS* (vedi sopra);
+  - un valore di avanzamento non valido (NaN) faceva chiudere la schermata *Install*;
+  - dopo un ripristino fallito il Mac restava acceso.
+- **Download:**
+  - un file scaricato a metà veniva accettato come completo e installato;
+  - l'annullamento si perdeva se arrivava troppo presto.
+- **Motore e dispositivi:**
+  - crash pilotabile dal driver USB del trackpad in macOS;
+  - overflow di settore nel disco virtuale;
+  - due puntatori nulli nella CPU virtuale.
+- **Stack di ripristino:**
+  - un uso di memoria già liberata;
+  - letture fuori buffer;
+  - allocazioni non controllate.
+- **Varie:**
+  - overflow nell'importazione di un Mac;
+  - lettura oltre un campo di testo;
+  - blocco schermo lasciato spento dopo un avvio fallito.
+
+Dettagli voce per voce in [BUGFIX-AUDIT.md](BUGFIX-AUDIT.md).
+
+### Interfaccia
+
+- **Deck MacBook** in verticale: tastiera Mac completa con la vera riga funzioni e trackpad. In alternativa,
+  il solo trackpad con gli strumenti della sessione ([§5](#5-usare-il-mac-laptop-e-studio)).
+- **Due stili del deck** (*Impostazioni › macOS Deck*): **Henge X** oppure **Henge ALT**, con i tasti illuminati
+  dall'alto come in [questo video di macOS 27.2 sull'iPhone Duo](https://x.com/little_34306/status/2120923267699761294).
+- **Due proporzioni** (*Impostazioni › Aspect*):
+  - **Henge X**: lo schermo in un pannello fino a metà altezza, la tastiera più grande;
+  - **Henge classic**: lo schermo a tutta larghezza in alto, il trackpad grande.
+- **Formato schermo Laptop** per il Mac: riempie il pannello sopra la tastiera.
+- **Studio** in orizzontale, con un pulsante per tornare in verticale. Sull'**iPhone Duo** il sensore della
+  cerniera mette la sessione in verticale quando lo pieghi come un portatile.
+- **Schermo del Mac con angoli retti**: gli angoli arrotondati tagliavano il menu Apple, l'orologio e il Dock.
+- **Modalità scura con il nero vero di iOS** e **accento viola** come l'icona. Con l'aspetto *Light* gli sfondi
+  scuri della sessione restano quelli originali di Henge.
+
+### Compilazione
+
+- **Xcode 27.2 e SDK iOS 27.2** sul runner `xcode-27` di GitHub; la build fallisce se l'SDK è un altro.
+- A ogni modifica la CI produce **`Henge-X.ipa`** (SideStore / AltStore) e **`Henge-X.tipa`** (TrollStore). Esegue
+  anche i **test del motore** su Apple silicon, un **benchmark** del JIT contro il codice nativo e l'**analizzatore
+  statico** di clang.
 
 ## 3. Dispositivi compatibili
 
-La regola è la stessa di WindowsiOS X e di Henge: **iOS 17 o successivo, chip A14 / M1 o più recente**. La CPU
-virtuale dichiara a macOS istruzioni Armv8.5 (`core/sysreg.c`) e il JIT le passa così come sono al processore
-dell'iPhone. Un A13 o precedente non le ha: l'app lo rileva dal modello e mostra
+Serve **iOS 17 o successivo e un chip A14 / M1 o più recente**. La CPU virtuale offre a macOS istruzioni
+Armv8.5, che il JIT esegue così come sono: un A13 o precedente non le ha. L'app lo riconosce e mostra
 *"macOS won't run on this iPhone. Henge X needs an A14 or M1 chip or newer."*
 
-| RAM del dispositivo | iPhone / iPad | Memoria proposta per un nuovo Mac | vCPU (auto) | Stato |
+| RAM | iPhone / iPad | Memoria proposta per un Mac | vCPU | Stato |
 | :--- | :--- | :---: | :---: | :--- |
-| 16 GB | iPad Pro M4/M5 da 16 GB | 8 GB | 6 | ✅ |
-| 12 GB | iPhone 17 Pro / Pro Max, iPhone Air, **iPhone Duo** | 6 GB | 5 | ✅ (motore provato su **iPhone 17 Pro**) |
-| 8 GB | iPhone 15 Pro / Pro Max, 16 / 16 Plus / 16 Pro / 16 Pro Max / 16e, 17; iPad M1–M4 da 8 GB | 4 GB | 5 (6 su iPad) | ✅ |
-| 6 GB | iPhone 12 Pro / Pro Max, 13 Pro / Pro Max, 14 / 14 Plus / 14 Pro / Pro Max, 15 / 15 Plus | 3 GB | 5 | ⚠️ macOS è lento sotto i 4 GB |
-| 4 GB | iPhone 12 / 12 mini, 13 / 13 mini, SE (3ª gen.) | 2 GB | 5 | ⚠️ sperimentale, usa **Ventura** |
+| 16 GB | iPad Pro M4 / M5 da 16 GB | 8 GB | 6 | ✅ |
+| 12 GB | iPhone 17 Pro / Pro Max, iPhone Air, iPhone Duo | 6 GB | 5 | ✅ Henge provato su iPhone 17 Pro |
+| 8 GB | iPhone 15 Pro / Pro Max, 16, 16 Plus, 16 Pro / Pro Max, 16e, 17; iPad M1–M4 da 8 GB | 4 GB | 5 (iPad 6) | ✅ |
+| 6 GB | iPhone 12 Pro / Pro Max, 13 Pro / Pro Max, 14, 14 Plus, 14 Pro / Pro Max, 15, 15 Plus | 3 GB | 5 | ⚠️ macOS è lento sotto i 4 GB: usa Ventura o Sonoma |
+| 4 GB | iPhone 12 / 12 mini, 13 / 13 mini, SE (3ª gen.) | 2 GB | 5 | ⚠️ sperimentale: usa Ventura |
 | — | iPhone 11 e precedenti (A13 o più vecchi) | — | — | ❌ chip troppo vecchio |
 
-La fascia si sceglie dalla RAM che il dispositivo dichiara, non dal nome del modello: i modelli futuri sono
-coperti automaticamente. Le vCPU sono al massimo **i core del dispositivo meno uno** (uno resta a interfaccia,
-audio e schermo), mai più di 6. Se all'avvio la memoria non si riesce a riservare, l'app riprova scendendo di
-512 MB alla volta, come WindowsiOS X.
+La fascia si sceglie dalla RAM del dispositivo, non dal nome del modello, quindi anche i modelli futuri sono
+coperti. La memoria proposta lascia spazio a iOS. Si può cambiare per ogni Mac, ma oltre la proposta iOS può
+chiudere l'app quando macOS lavora molto.
 
-**Spazio libero necessario** (download + disco del Mac; il download si può cancellare dopo):
+**Spazio libero necessario** (download + disco del Mac; il download si può cancellare dopo l'installazione):
 
 | Versione | Download | Totale circa |
 | :--- | :---: | :---: |
@@ -118,287 +153,276 @@ audio e schermo), mai più di 6. Se all'avvio la memoria non si riesce a riserva
 | macOS Tahoe 26.6.2 | 18,9 GB | 45 GB |
 | macOS 27.2 | 24,4 GB | 51 GB |
 
-## 4. Installazione passo per passo
+Sugli iPhone con poca memoria o poco spazio, Ventura e Sonoma sono le scelte più leggere. Tahoe e macOS 27
+funzionano, ma sono i più lenti.
 
-**Servono:** un iPhone o iPad compatibile con lo spazio della tabella sopra, SideStore / AltStore / TrollStore,
-un modo per il JIT (StikDebug, TrollStore, jailbreak o l'helper integrato su iOS 26+), Wi-Fi e il dispositivo in
-carica.
+## 4. Installazione
 
-1. **Installa l'app.** Scarica `Henge-X.ipa` da GitHub (*Actions → Build IPA → ultima run → Artifacts*,
-   oppure dalla pagina *Releases*) e caricala con SideStore o AltStore; con TrollStore usa `Henge-X.tipa`.
-2. **Aprila.** In cima alla scheda *Macs* vedi il modello, la RAM e cosa riceverà un Mac, ad esempio
-   `IPHONE 14 PRO · 6 GB · 3 GB / 5 VCPU`. Toccando quella riga apri le impostazioni.
-3. **Attiva il JIT** dalla scheda *Settings › JIT* (il metodo *Automatic* sceglie da solo tra StikDebug,
-   TrollStore, jailbreak e helper integrato) o con *Turn On JIT* nella scheda *Macs*.
-4. **Apri la scheda _Install_.** La schermata è quella di Henge:
-   - **Versione:** da Ventura 13.6 a macOS 27.2; consigliata **Sequoia 15.6.1**;
-   - **Nome** del Mac, **memoria** (proposta in base al dispositivo) e **vCPU**;
-   - **Elimina il download dopo l'installazione:** libera da 12 a 24 GB;
-   - in fondo l'app indica **quanto spazio serve e quanto ne hai libero**.
-5. **Tocca _Install_.** L'app:
-   1. scarica l'immagine di ripristino di macOS dai server di Apple (riprende se si interrompe);
-   2. scarica dalla stessa immagine Apple la **boot ROM** del Mac virtuale e ne verifica lo SHA-256;
-   3. avvia il Mac virtuale in **modalità DFU** e lo **ripristina** come farebbe un Mac (*Write macOS*).
+**Servono:** un dispositivo compatibile con lo spazio indicato sopra, SideStore / AltStore / TrollStore, un
+modo per attivare il JIT, il Wi-Fi e il dispositivo in carica.
+
+1. **Installa l'app.** Scarica `Henge-X.ipa` da GitHub (*Actions › Build IPA › ultima run › Artifacts*,
+   oppure *Releases*) e installala con SideStore o AltStore. Con TrollStore usa `Henge-X.tipa`.
+2. **Attiva il JIT** da *Impostazioni › JIT*: *Automatic* sceglie da solo tra StikDebug, TrollStore, jailbreak e
+   helper integrato. In alternativa tocca *Turn On JIT* nella schermata *Macs*.
+3. **Apri la scheda _Install_** e scegli:
+   - la **versione** di macOS (consigliata **Sequoia 15.6.1**);
+   - il **nome** del Mac, la **memoria** (proposta in base al dispositivo) e le **vCPU**;
+   - se **eliminare il download** dopo l'installazione (libera da 12 a 24 GB).
+
+   In fondo l'app mostra quanto spazio serve e quanto ne hai.
+4. **Tocca _Install_.** L'app scarica macOS da Apple (il download riprende se si interrompe), prende da Apple la
+   boot ROM e ne verifica l'impronta SHA-256, poi **ripristina** il Mac virtuale come farebbe un Mac vero.
    **Tieni l'app aperta e il dispositivo in carica.**
-6. **Chiudi l'app** (scorri verso l'alto) e riaprila, come dice il messaggio finale: un solo Mac può avviarsi
-   per ogni apertura dell'app.
-7. **Tocca _Start_.** Al primo avvio compare l'**Assistente di configurazione** di macOS: lingua, tastiera,
-   account. Su Sequoia, su iPhone 17 Pro, macOS arriva alla schermata di blocco in circa 15 secondi.
+5. **Chiudi l'app e riaprila**, come indica il messaggio finale: per ogni apertura dell'app può avviarsi un solo Mac.
+6. **Tocca _Start_.** Al primo avvio compare l'Assistente di configurazione di macOS.
 
-## 5. Come funziona l'installazione sull'iPhone
+**Consiglio per andare più veloce:** in macOS scegli uno sfondo fisso e imposta il salvaschermo su *Mai*.
+Gli sfondi animati vengono decodificati dalla CPU emulata.
 
-```mermaid
-flowchart TD
-    A["Scheda Install: versione di macOS<br/>(Installer.swift, elenco delle release Apple)"] --> B
-    B["Download dell'IPSW da updates.cdn-apple.com<br/>HTTPS con Range (riprende), RangedDownload.swift"] --> C
-    C["Boot ROM (AVPBooter) dall'IPSW di macOS 14.6.1<br/>una sola richiesta < 1 MB, verifica SHA-256 (BootROM.swift)"] --> D
-    D["Nuovo Mac: disco sparso da 64 GB, ECID casuale,<br/>memoria e vCPU scelte"] --> E
-    E["Mac virtuale in modalità DFU<br/>(cfg run_installer): compare come dispositivo USB"] --> F
-    F["idevicerestore + libirecovery + usbmuxd sull'iPhone<br/>attraverso la porta USB virtio di Apple (libusb_shim.c)"] --> G
-    G["Server di firma Apple (TSS): catena di avvio<br/>personalizzata per l'ECID del Mac, come per ogni Mac"] --> H
-    H["Ripristino: il sistema di ripristino scrive macOS sul disco<br/>(nulla viene decifrato o modificato sull'iPhone)"] --> I
-    I["Installato → riapri l'app → Start → Assistente di configurazione"]
-```
+## 5. Usare il Mac: Laptop e Studio
 
-- **Nessun Mac necessario**: è lo stesso ripristino che fa `Virtualization.framework`, eseguito sull'iPhone.
-- **Nulla di Apple è incluso nell'app**: macOS e la boot ROM si scaricano da Apple durante l'installazione;
-  `package_ipa.sh` rifiuta di creare un'IPA che contenga la boot ROM.
-- Dettagli tecnici: [docs/architecture.md](docs/architecture.md) (*Installing macOS*, *The boot ROM*).
+### In verticale: Laptop
 
-## 6. Cartella condivisa e appunti
+Il Mac sta in alto e sotto c'è il **deck di un MacBook**. In alto a destra ci sono quattro pulsanti: **tastiera**
+di iOS (per dettatura e testo), **laptop** (passa al solo trackpad), **info** e **spegnimento**.
 
-È l'equivalente del disco "WindowsiOS X Tools", ma per macOS non servono driver: serve solo collegare i file e
-gli appunti.
+**Tastiera.** È quella di un MacBook (layout U.S.). macOS la legge per posizione, quindi con un altro layout
+scelto in macOS i tasti scrivono i caratteri di quel layout.
 
-- **Configurazione (una volta per ogni Mac):** apri *Terminale* nel Mac, poi in Henge X apri *Details* e tocca
-  **Type the Set Up Command**; premi Invio nel Mac e scegli *Consenti* quando macOS chiede di `henge-agent` e
-  delle reti locali. Serve la tastiera del Mac in layout **U.S.** per quel momento.
-- **Cartella:** File › *Henge X* › *Shared* sull'iPhone è la stessa cartella di `~/Henge` nel Mac.
-- **Appunti:** ciò che copi nel Mac arriva sull'iPhone; il pulsante *Incolla* della barra incolla dall'iPhone
-  nel Mac (iOS non chiede permessi per quel pulsante).
-- Il server è un piccolo WebDAV su un socket Unix interno all'app: nessuna porta TCP aperta, le altre app non
-  lo raggiungono.
+- **Riga funzioni** (con **fn** attivo invia F1–F12):
 
-## 7. Impostazioni: memoria, vCPU, prestazioni
+  | Tasto | Azione |
+  | :--- | :--- |
+  | esc | Esc |
+  | ☼ − / ☼ + | luminosità dello schermo del Mac nell'app |
+  | Mission Control | `⌃ ↑` |
+  | 🔍 | Spotlight (`⌘ Spazio`) |
+  | 🎤 / 🌙 | inviano F5 / F6 |
+  | ⏪ ⏯ ⏩ | inviano F7 / F8 / F9 |
+  | 🔇 🔉 🔊 | muto, volume giù, volume su di macOS |
+  | Touch ID | blocca lo schermo (`⌃ ⌘ Q`) |
 
-**Memoria e vCPU di un Mac:** tocca la scheda del Mac nella schermata *Macs*. La memoria va da 1 a 16 GB
-(l'app avvisa sotto i 4 GB e sopra quella proposta per il dispositivo); le vCPU da 1 a *core − 1*. Valgono al
-prossimo avvio del Mac.
+  La tastiera virtuale USB del motore non ha i tasti multimediali e di luminosità delle tastiere Apple. Per
+  questo la luminosità agisce sull'app e i tasti multimediali inviano i tasti F. Muto e volume arrivano a macOS
+  come su un Mac.
+- **Riga inferiore:** fn/🌐 · ⌃ control · ⌥ option · ⌘ command · spazio · ⌘ · ⌥ · ← ↑↓ →.
+- **Modificatori agganciati:** ⌃ ⌥ ⌘ e ⇧ restano attivi dopo un tocco (spia verde) fino al tasto o al clic
+  successivo. Così con un dito solo si fanno `⌘C`, `⌘V` e `⌘-clic`.
+- **Con fn:** ← = home, → = end, ↑ = pagina su, ↓ = pagina giù, delete = cancella a destra.
+- **Tasti tenuti premuti:** si ripetono come su un Mac.
 
-**Settings › Memory** mostra il limite di memoria di iOS per l'app e quanto è libero. L'entitlement
-`increased-memory-limit` è consigliato, non obbligatorio.
+**Trackpad.** Per macOS è un Magic Trackpad 2:
+- tocco = clic;
+- tocco con due dita = clic destro;
+- tieni premuto e trascina = trascina;
+- due dita = scorri;
+- tre dita = Spaces, Mission Control, App Exposé;
+- **quattro dita** = mostra i controlli nascosti.
 
-**Settings › Performance:**
-- *Mac refresh rate* 30 / 60 / 120 Hz (60 predefinito: ogni fotogramma di macOS è emulato);
-- *Faster disk writes*, *Quicker wake from idle*, *Superblocks* (sperimentale);
-- *Code cache*: dimensione della cache del codice tradotto (scelta in base al limite di memoria).
+**Modalità Trackpad** (pulsante *laptop*): il deck diventa un trackpad grande, con gli strumenti della sessione
+(nascondi, tastiera, laptop, incolla, zoom, info, spegnimento) e i pulsanti *Click* / *Right-click*.
 
-**Settings › Instant Resume:** quando esci dall'app il Mac viene salvato e riprende in pochi secondi.
-**Consiglio:** per più velocità, in macOS usa uno **sfondo fisso** e imposta il salvaschermo su *Mai*.
+### In orizzontale: Studio
 
-## 8. Interfaccia: modalità Laptop e Studio
+Il Mac occupa tutto lo schermo, che fa anche da trackpad. Il pulsante **Laptop** nella barra riporta in
+verticale. Su iPad Studio è il modo normale, con tastiera e trackpad o mouse collegati.
 
-L'interfaccia della sessione copia quella del video di Huy Nguyen
-([x.com/little_34306](https://x.com/little_34306/status/2120923267699761294): macOS 27.2 sull'iPhone Duo
-piegato a metà, con Henge e una tastiera sul secondo schermo).
+### iPhone Duo
 
-- **In verticale — Laptop:** il Mac nella metà superiore e, subito sotto, il **deck di un MacBook** con lo sfondo
-  nei colori della modalità scura di iOS (#1C1C1E → nero; tasti e trackpad con i colori della 1.0.0), fino al bordo inferiore: maniglia al centro in alto, quattro piccoli pulsanti in alto a destra
-  (**tastiera** di iOS, **laptop**, **info**, **spegnimento** in rosso), la **tastiera MacBook** con la sua vera
-  riga funzioni e sotto un **trackpad grande**. Il pulsante *laptop* passa alla **modalità Trackpad**: sul deck
-  la barra degli strumenti (nascondi, tastiera, laptop, incolla, zoom, info, spegnimento) e il trackpad con le
-  istruzioni e i pulsanti *Click* / *Right-click*; lo stesso pulsante riporta la tastiera.
-- **In orizzontale — Studio:** il Mac a schermo intero; lo schermo stesso è il trackpad. Il pulsante
-  **Laptop** nella barra riporta in verticale.
-- **iPhone Duo:** la postura viene letta dal sensore della cerniera (`UIHingeInteraction`, iOS 27.1): piegato a
-  portatile, la sessione si mette in verticale (Laptop), come nel video. Il codice si compila solo se l'SDK di
-  Xcode contiene quell'API; altrimenti il Duo usa la stessa logica degli altri iPhone.
-- **iPad:** Studio, con tastiera e trackpad/mouse fisici; il deck resta disponibile in verticale.
+Quando pieghi l'iPhone Duo come un portatile, il sensore della cerniera mette la sessione in verticale.
+Funziona con le build fatte con l'SDK iOS 27.1 o successivo, come quelle di Henge X.
 
-**Riga funzioni** (come su un MacBook; con **fn** attivo inviano F1–F12):
+### Schermo esterno
 
-| Tasto | Azione |
+Durante una sessione, collega un monitor via USB-C o HDMI: il Mac appare sul monitor, e il dispositivo resta
+tastiera e trackpad.
+
+## 6. Impostazioni
+
+| Dove | Cosa |
 | :--- | :--- |
-| esc | `esc` |
-| ☼ − / ☼ + | luminosità dello schermo del Mac sul dispositivo |
-| Mission Control | `⌃ ↑` |
-| 🔍 | Spotlight (`⌘ Spazio`) |
-| 🎤 dettatura, 🌙 Non disturbare | inviano `F5`, `F6` |
-| ⏪ ⏯ ⏩ | inviano `F7`, `F8`, `F9` |
-| 🔇 🔉 🔊 | **muto, volume giù, volume su** di macOS (tasti USB veri) |
-| Touch ID | blocca lo schermo (`⌃ ⌘ Q`) |
+| *Macs* › scheda del Mac | **memoria** (1–16 GB) e **vCPU** (fino a core − 1); **Screen**: *Laptop* (riempie il pannello in verticale), *Fit this iPhone* (riempie lo schermo in orizzontale), *16:9*, e su iPad *Retina* e *Performance*. Valgono al prossimo avvio del Mac. Qui ci sono anche **Export** e **Informazioni su questo Mac** (modello e chip del dispositivo). |
+| *Impostazioni › JIT* | metodo per il JIT e attivazione all'apertura dell'app |
+| *Impostazioni › Memory* | limite di memoria di iOS per l'app e quanta ne resta |
+| *Impostazioni › Trackpad* | schermo o tasti volume come pulsanti del trackpad |
+| *Impostazioni › Performance* | frequenza dello schermo del Mac (30 / 60 / 120 Hz, predefinita 60), scritture su disco più rapide, risveglio più rapido, *Superblocks* (sperimentale), cache del codice |
+| *Impostazioni › Instant Resume* | quando esci, il Mac viene salvato e riprende in pochi secondi |
+| *Impostazioni › Aspect* | **Henge X** (schermo fino a metà altezza, tastiera grande) o **Henge classic** (schermo a tutta larghezza, trackpad grande) |
+| *Impostazioni › macOS Deck* | **Henge X** (tasti quasi neri nel pozzetto) o **Henge ALT** (tasti illuminati dall'alto, come nel video) |
+| *Impostazioni › Appearance* | System, Light o Dark |
 
-I tasti multimediali e di luminosità di una tastiera Apple usano una pagina USB che la tastiera virtuale del
-motore non ha: per questo luminosità agisce sullo schermo dell'app e ⏪ ⏯ ⏩ / dettatura / Non disturbare
-inviano i tasti F corrispondenti. Muto e volume arrivano a macOS come su un Mac.
+**Ottimizzazioni avanzate.** Il file `Documents/henge-env.txt` accetta righe `CHIAVE=valore` per il motore.
+Per esempio `HV_STATS=10` riaccende le statistiche diagnostiche nel log (rallentano).
 
-Riga inferiore come su un MacBook: **fn/🌐 · ⌃ control · ⌥ option · ⌘ command · spazio · ⌘ · ⌥ · ← ↑↓ →**.
-⌃ ⌥ ⌘ e ⇧ restano "agganciati" dopo un tocco (spia verde) fino al tasto o al clic successivo: con un dito solo
-si fanno `⌘C`, `⌘V`, `⌘-clic`. **caps lock** ha la sua spia. Con **fn**: ← = home, → = end, ↑ = pagina su,
-↓ = pagina giù, delete = cancella a destra. I tasti tenuti premuti si ripetono come su un Mac.
+## 7. Cartella condivisa e appunti
 
-**Trackpad** (sia nel deck che a schermo intero): è un **Magic Trackpad 2** per macOS. Tocco = clic, tocco con
-due dita = clic destro, tieni premuto e trascina = trascina, due dita = scorri, tre dita = Spaces, Mission
-Control, App Exposé, **quattro dita** = mostra i controlli nascosti. In *Settings › Trackpad* i tasti volume
-possono fare da pulsanti (su = clic, giù = clic destro).
+- **Configurazione, una volta per ogni Mac:**
+  1. apri *Terminale* nel Mac;
+  2. in Henge X apri *Details* e tocca **Type the Set Up Command**;
+  3. premi Invio nel Mac;
+  4. quando macOS chiede di `henge-agent` e delle reti locali, scegli *Consenti*.
 
-## 9. Aggiornare, reinstallare, migrare
+  Per questo passaggio la tastiera di macOS deve essere in layout U.S.
+- **Cartella:** *File › Henge X › Shared* sull'iPhone è la stessa cartella di `~/Henge` nel Mac.
+- **Appunti:** ciò che copi nel Mac arriva sull'iPhone; il pulsante *Incolla* incolla dall'iPhone nel Mac.
+
+## 8. Aggiornare, reinstallare, migrare
 
 | Azione | Il Mac resta? | Cosa fare |
 | :--- | :--- | :--- |
-| **Aggiornare** l'IPA sopra l'app esistente (stesso bundle ID) | ✅ sì | niente |
-| **Cancellare** l'app e reinstallarla | ❌ no, iOS cancella i dati | prima esporta il Mac (sotto) |
-| Passare da **Henge** (`com.henge.app` o altro) a **Henge X** | ❌ per iOS è un'altra app | esporta da Henge e importa in Henge X |
-| Passare dalle build precedenti con bundle ID `com.iamgasgass.macosiosx` (chiamate *macOSiOS X* o *Henge X*) | ❌ per iOS è un'altra app | esporta dalla vecchia app e importa nella nuova (sotto); poi cancella la vecchia |
+| Installare una nuova IPA di Henge X sopra quella esistente | ✅ sì | niente |
+| Cancellare l'app e reinstallarla | ❌ no | prima esporta il Mac |
+| Passare da **Henge** (`com.henge.app`) o dalle build precedenti (`com.iamgasgass.macosiosx`) | ❌ per iOS è un'altra app | esporta dalla vecchia app e importa in Henge X |
 
-**Esportare / importare un Mac:**
-1. Spegni il Mac. Nella sua scheda tocca **Export** (finisce in File › *Henge X* › *Exports*), poi
-   **Move Out of Henge X…** per spostarlo fuori dall'app.
-2. Nella nuova app: **+** › *Bring in a Mac from a computer…* e scegli la cartella esportata (la copia: serve
-   altrettanto spazio libero). Più rapido: nell'app **File** *sposta* la cartella esportata in
-   *Sul mio iPhone* › *Henge X* (la nuova) e apri Henge X: la prende da sola, spostandola senza copiarla.
-   Un Mac creato su un Mac vero si prepara con `tools/export_ios.sh DISK AUX ECID [NOME]`.
+**Esportare e importare un Mac:**
+1. Spegni il Mac, apri la sua scheda e tocca **Export**. La copia finisce in *File › (app) › Exports*, e serve
+   tanto spazio libero quanto il disco del Mac.
+2. Nell'app **File**, *sposta* la cartella esportata direttamente in *Sul mio iPhone › Henge X*, poi apri
+   Henge X: il Mac viene preso da solo, senza un'altra copia. In alternativa tocca **+ › Bring in a Mac from a
+   computer…** (copia, serve di nuovo lo spazio).
 
-## 10. Risoluzione dei problemi
+Un Mac creato su un Mac vero si prepara con `tools/export_ios.sh DISK AUX ECID [NOME]`.
+
+## 9. Risoluzione dei problemi
 
 | Sintomo | Causa | Soluzione |
 | :--- | :--- | :--- |
-| *"macOS won't run on this iPhone … A14 or M1"* | chip A13 o precedente | non risolvibile: servono le istruzioni Armv8.5 |
-| *JIT off* / il Mac non parte | JIT non attivo | *Settings › JIT*; con StikDebug apri l'app da Henge X, non dall'elenco di StikDebug |
-| iOS chiude l'app durante *Write macOS* o l'uso | memoria | abbassa la memoria del Mac; firma con `increased-memory-limit` |
-| *"Not enough free space"* | vedi tabella in [§3](#3-dispositivi-compatibili) | libera spazio o scegli Ventura/Sonoma; il download parziale riprende |
+| *"macOS won't run on this iPhone … A14 or M1"* | chip A13 o precedente | non risolvibile |
+| *JIT off*, il Mac non parte | JIT non attivo | *Impostazioni › JIT*; con StikDebug apri l'app da Henge X, non dall'elenco di StikDebug |
+| iOS chiude l'app mentre macOS lavora | memoria | abbassa la memoria del Mac; installa con un certificato che abbia `increased-memory-limit` |
+| macOS lento | CPU emulata | sfondo fisso, salvaschermo *Mai*, Ventura o Sonoma sugli iPhone da 4–6 GB; aspetta qualche minuto dopo il login |
+| *"Not enough free space"* | spazio | vedi la tabella in [§3](#3-dispositivi-compatibili); il download parziale riprende |
 | *"The partial download did not match Apple's file"* | download danneggiato | riparte da solo |
-| *"…boot ROM from Apple…"* | rete o file inatteso | controlla la connessione e riprova |
-| Il Mac non riparte dopo l'installazione o lo spegnimento | un solo Mac per apertura dell'app | chiudi l'app scorrendo e riaprila |
-| Accesso all'Account Apple in macOS fallisce | limite noto del motore | usa un account locale |
-| macOS lento nei primi minuti | macOS lavora in background dopo il login | aspetta; usa sfondo fisso e salvaschermo *Mai* |
-| ⌘Tab non arriva su iPad | iPadOS tiene per sé alcune scorciatoie | usa **F7** del deck |
+| Il Mac non riparte dopo lo spegnimento | un solo Mac per apertura dell'app | chiudi l'app e riaprila |
+| Lo schermo del Mac non riempie il pannello in verticale | il Mac è in 16:9 o *Fit* | scheda del Mac › **Screen › Laptop** |
+| Accesso all'Account Apple in macOS fallisce | limite noto | usa un account locale |
+| ⌘Tab non arriva su iPad | iPadOS tiene per sé alcune scorciatoie | usa la tastiera del deck |
+
+## 10. Come funziona
+
+```mermaid
+flowchart TD
+    A["Install: versione di macOS"] --> B["Download dell'immagine di ripristino da Apple<br/>(HTTPS, riprende se interrotto)"]
+    B --> C["Boot ROM dall'immagine Apple di macOS 14.6.1<br/>verificata con SHA-256"]
+    C --> D["Mac virtuale in modalità DFU<br/>compare come dispositivo USB"]
+    D --> E["idevicerestore sull'iPhone + firma Apple (TSS)<br/>come per ogni Mac"]
+    E --> F["macOS scritto sul disco virtuale"]
+    F --> G["Start: JIT ARM64→ARM64, MMU software,<br/>GPU paravirtuale rieseguita con Metal"]
+```
+
+- **Nulla di Apple è incluso nell'app.** macOS e la boot ROM si scaricano da Apple durante l'installazione, e
+  nulla viene decifrato o modificato. La build si rifiuta di creare un'IPA che contenga la boot ROM.
+- **Le prestazioni del JIT**, misurate dalla CI a ogni modifica su Apple silicon, stanno tra **1,2 e 2,0 volte** il
+  tempo dello stesso codice nativo: chiamate di funzione, memoria, salti indiretti, passaggi tra blocchi.
+- **Architettura:** [docs/architecture.md](docs/architecture.md). **Spegnimento:**
+  [docs/guest-shutdown.md](docs/guest-shutdown.md). **Licenze:** [docs/licensing.md](docs/licensing.md).
 
 ## 11. Compilare l'app
 
-### Su GitHub Actions (consigliato, non serve un Mac)
-`.github/workflows/build-ipa.yml` parte a ogni push su `main` e `claude/**`, su ogni tag `hengex-v*` e a
-mano (*Run workflow*). Su `macos-26`:
-1. **Xcode più recente** del runner (beta comprese, minimo 26; la variabile `HENGEX_XCODE` lo fissa);
-2. librerie iOS compilate da [Husk](https://github.com/Leviidev/Husk) e messe in cache: libffi, glib, libslirp,
-   libreria di abbinamento, StikJIT;
-3. stack di ripristino (`tools/build_ios_restore.sh`): libirecovery, usbmuxd, idevicerestore e dipendenze;
-4. `make ios-lib` → motore;
-5. **prove dell'SDK**: compila un file Swift di una riga per `UIHingeInteraction` (→ `HENGEX_HINGE`) e per
-   l'accessorio di scena iOS 27 (→ `HENGE_SCENE_ACCESSORY`);
-6. app non firmata, poi firma ad hoc con gli entitlement → **`Henge-X.ipa`** e **`Henge-X.tipa`**;
-7. artifact `Henge-X-<versione>-<commit>`; con un tag `hengex-v*` (o *release* manuale) anche una
-   GitHub Release.
+### Con GitHub Actions (non serve un Mac)
 
-Il pulsante *Run workflow* compare solo se il workflow si trova sul branch predefinito del repository.
+`.github/workflows/build-ipa.yml` parte a ogni push su `main` e `claude/**`, sui tag `hengex-v*` e a mano
+(*Run workflow*). Gira sul runner **`xcode-27`** di GitHub e fa questi passi:
+1. sceglie **Xcode 27.2** e verifica che l'SDK iOS sia **27.2** (le variabili `HENGEX_XCODE` e `HENGEX_IOS_SDK`
+   li cambiano). Il riepilogo della run elenca gli Xcode disponibili;
+2. compila le librerie iOS di [Husk](https://github.com/Leviidev/Husk) (glib, libslirp, abbinamento, StikJIT),
+   messe in cache, e lo stack di ripristino;
+3. compila il motore (`make ios-lib`) e l'app, poi firma ad hoc → **`Henge-X.ipa`** e **`Henge-X.tipa`**;
+4. in parallelo esegue **test del motore**, **benchmark** e **analizzatore statico**;
+5. con un tag `hengex-v*` pubblica anche una GitHub Release.
 
-### Su un Mac (Apple Silicon)
+### Su un Mac con Apple silicon e Xcode 27.2
+
 ```sh
 brew install xcodegen meson ninja pkg-config cmake
 # Husk compilato in ~/Documents/Coding/Husk (oppure HUSK=/percorso)
 ios/scripts/fetch_deps.sh
 tools/build_ios_restore.sh
 make ios-lib
-HENGEX_TEAM_ID=XXXXXXXXXX ios/scripts/package_ipa.sh        # → ~/Desktop/Henge-X.ipa
-ios/scripts/package_ipa.sh --trollstore                         # → ~/Desktop/Henge-X.tipa
+HENGEX_TEAM_ID=XXXXXXXXXX ios/scripts/package_ipa.sh     # ~/Desktop/Henge-X.ipa
+ios/scripts/package_ipa.sh --trollstore                    # ~/Desktop/Henge-X.tipa
+make test-engine                                           # test del motore
 ```
-Il bundle ID è `com.iamgasgass.hengex`. Gli entitlement sono `get-task-allow` (JIT),
-`dynamic-codesigning`, `increased-memory-limit` (consigliato) ed `extended-virtual-addressing`; con un team
-personale gratuito usa `Henge/Henge.personal.entitlements` (vedi [ios/README.md](ios/README.md)).
 
-`make` compila il motore per Mac (`build/hengevm`) e `make test` ne esegue i test.
+Gli entitlement sono `get-task-allow` (JIT), `dynamic-codesigning`, `increased-memory-limit` (consigliato) e
+`extended-virtual-addressing`. Con un team gratuito usa `Henge/Henge.personal.entitlements`: vedi
+[ios/README.md](ios/README.md).
 
 ## 12. Struttura del repository
 
 ```text
-Henge X/
-├── core/                 motore JIT ARM64→ARM64, MMU software, registri di sistema (da Henge)
-├── devices/              Mac virtuale vmapple: GICv3, PCIe, VirtIO, xHCI (tastiera + Magic Trackpad 2),
-│                         AES, cfg, bdif, USB virtio, GPU paravirtuale (pvg_lite.c + pvg_metal.m)
-├── host/                 memoria, regione JIT, dischi, rete slirp + DNS, condivisione WebDAV, installazione
+Henge-X/
+├── core/          JIT ARM64→ARM64, MMU software, eccezioni, registri di sistema
+├── devices/       Mac virtuale vmapple: GIC, PCIe, VirtIO, USB (tastiera, Magic Trackpad 2), GPU paravirtuale
+├── host/          memoria e regione JIT, dischi, rete, cartella condivisa, ripristino
 ├── ios/
-│   ├── project.yml          progetto XcodeGen (nome visibile, bundle ID, entitlement)
-│   ├── scripts/package_ipa.sh  build + prove dell'SDK + firma ad hoc → Henge-X.ipa / .tipa
-│   ├── Henge/               l'app (i nomi interni restano quelli di Henge)
-│   │   ├── MacKeyboardDeck.swift  deck Laptop: tastiera Mac + trackpad, Studio, rotazione
-│   │   ├── HingeSensor.swift      sensore cerniera dell'iPhone Duo (HENGEX_HINGE)
-│   │   ├── SessionView.swift      sessione: Laptop / Studio, barra, zoom, dettagli
-│   │   ├── HomeView.swift         schermata Macs, riga del dispositivo
-│   │   ├── Hardware.swift         profilo del dispositivo: RAM, vCPU, chip, tastiera e mouse fisici
-│   │   ├── Installer.swift, InstallView.swift, BootROM.swift, RangedDownload.swift   installazione
-│   │   ├── Trackpad.swift, VolumeClicks.swift, Input.swift   input
-│   │   ├── JIT/                   StikDebug, TrollStore, helper integrato, abbinamento
-│   │   └── Assets.xcassets/AppIcon.appiconset   icona (chiara, scura, tinta)
-│   └── HengeJITHelper/      estensione con StikJIT per il JIT integrato (iOS 26+)
-├── tl/                   livello di traduzione per app Mac senza macOS (sperimentale)
-├── tools/
-│   ├── icon/render_macos.py   generatore dell'icona
-│   ├── henge-agent.m          helper dentro macOS per cartella condivisa e appunti
-│   └── build_ios_restore.sh, export_ios.sh, …
-├── third_party/          idevicerestore, libimobiledevice, libirecovery, usbmuxd, libplist, mbedtls, libzip…
-├── tests/                test del motore
-├── docs/                 architettura, licenze, icona, changelog di Henge
-├── .github/workflows/build-ipa.yml   build dell'IPA
-└── CHANGELOG.md          cronologia delle versioni di Henge X
+│   ├── project.yml                 progetto Xcode (bundle ID, entitlement)
+│   ├── scripts/package_ipa.sh      build, prove dell'SDK, firma ad hoc
+│   ├── Henge/                      l'app (i nomi interni restano quelli di Henge)
+│   │   ├── MacKeyboardDeck.swift   deck MacBook: tastiera, trackpad, stili Henge X / ALT
+│   │   ├── SessionView.swift       sessione: Laptop, Studio, Aspect, zoom, dettagli
+│   │   ├── HingeSensor.swift       sensore cerniera dell'iPhone Duo
+│   │   ├── Hardware.swift          profilo del dispositivo: RAM, vCPU, chip, formati schermo
+│   │   ├── Theme.swift             colori (modalità scura di iOS, accento viola)
+│   │   ├── Installer.swift, InstallView.swift, BootROM.swift, RangedDownload.swift
+│   │   ├── JIT/                    StikDebug, TrollStore, helper integrato, abbinamento
+│   │   └── Assets.xcassets/AppIcon.appiconset
+│   └── HengeJITHelper/             estensione con StikJIT (iOS 26+)
+├── tl/            livello di traduzione per app Mac senza macOS (sperimentale)
+├── tools/         icona (icon/render_macos.py), henge-agent, script di ripristino ed esportazione
+├── tests/         test e benchmark del motore
+├── docs/          architettura, licenze, changelog di Henge
+├── BUGFIX-AUDIT.md  bug corretti, voce per voce
+└── CHANGELOG.md     cronologia di Henge X
 ```
 
-## 13. Cosa è verificato e cosa no
+## 13. Cosa è verificato
 
 | Parte | Stato |
 | :--- | :--- |
-| Motore Henge: installazione e avvio di Sequoia, Tahoe, macOS 27, Sonoma, Ventura su **iPhone 17 Pro** | ✅ verificato a monte (Henge) |
-| Compilazione di `Henge-X.ipa` e `.tipa` su GitHub Actions (`macos-26`) | ✅ verificato (run #12, commit `2ef2084`) |
-| Deck Laptop (tastiera Mac + trackpad), Studio, rotazione, riga del dispositivo | ⏳ da provare su dispositivo |
-| iPhone da 4 e 6 GB | ⏳ non ancora provati con macOS |
-| Sensore cerniera dell'iPhone Duo | ⏳ richiede l'SDK iOS 27.1 nel runner |
-| Accesso all'Account Apple dentro macOS | ❌ limite noto del motore |
+| Installazione e avvio di Ventura, Sonoma, Sequoia, Tahoe e macOS 27 su iPhone 17 Pro | ✅ verificato da Henge |
+| Compilazione con Xcode 27.2 / SDK iOS 27.2, `Henge-X.ipa` e `.tipa` | ✅ verificato in CI |
+| Test del motore su Apple silicon (traduttore, memoria, MMU, eccezioni, dispositivi) | ✅ passano a ogni modifica |
+| Avvio di macOS con Henge X su un iPhone (deck MacBook in uso) | ✅ verificato dall'utente |
+| Guadagno di velocità sul telefono delle ottimizzazioni del motore | ⏳ da misurare (valore *blocks/s* nel log) |
+| iPhone da 4 e 6 GB | ⏳ da provare |
+| Sensore cerniera dell'iPhone Duo su dispositivo | ⏳ da provare |
+| Accesso all'Account Apple dentro macOS | ❌ limite noto |
 
-Le segnalazioni da altri dispositivi sono benvenute: apri una issue con modello, versione di iOS e di macOS e
-screenshot.
+Segnalazioni da altri dispositivi sono benvenute: apri una issue con modello, versione di iOS e di macOS,
+screenshot e il file `henge.log` (*Impostazioni › Log*).
 
-## 14. Il motore (da Henge)
+## 14. Icona
 
-Le parti difficili sono di [Leviidev/Henge](https://github.com/Leviidev/Henge) e dei suoi fork della comunità
-(raccolti nel [branch `henge`](https://github.com/iamgasgass/actionsrunner-builds/tree/henge) di `iamgasgass/actionsrunner-builds`, vedi [docs/CHANGELOG-Henge.md](docs/CHANGELOG-Henge.md)) e restano invariate:
+<p>
+<img src="ios/Henge/Assets.xcassets/AppIcon.appiconset/Icon-Default.png" width="96" alt="Icona chiara">
+<img src="ios/Henge/Assets.xcassets/AppIcon.appiconset/Icon-Dark.png" width="96" alt="Icona scura">
+<img src="ios/Henge/Assets.xcassets/AppIcon.appiconset/Icon-Tinted.png" width="96" alt="Icona tinta">
+</p>
 
-- **traduttore a blocchi** ARM64 → ARM64: la maggior parte delle istruzioni viene copiata; si riscrivono
-  load/store (MMU con TLB in linea), salti, registri di sistema, eccezioni e autenticazione dei puntatori;
-  pagine da 16 KB come l'host;
-- **macchina `vmapple`** sul modello di QEMU (`hw/vmapple`), nulla da `Virtualization.framework`;
-- **GPU**: i comandi della GPU paravirtuale di Apple rieseguiti con Metal; Safari, Chrome, Firefox, VS Code e
-  Discord disegnano;
-- **Magic Trackpad 2** sul bus USB xHCI, con il formato multitouch di Apple;
-- **identità del Mac**: *Informazioni su questo Mac* può mostrare il modello e il chip del dispositivo;
-- **installazione senza Mac**: ripristino DFU con idevicerestore sull'iPhone;
-- **schermo esterno** via USB-C/HDMI, **iPad** con Magic Keyboard, **Instant Resume**.
+L'icona dell'app: una finestra di macOS, con la barra del titolo e i tre "semafori", e il morso e la foglia
+dell'icona di Husk, nel viola di macOS. Sopra ci sono le tre varianti che iOS usa: chiara, scura e tinta.
 
-Architettura: [docs/architecture.md](docs/architecture.md). Spegnimento: [docs/guest-shutdown.md](docs/guest-shutdown.md).
+Si rigenera con:
 
-<table>
-  <tr>
-    <td align="center" colspan="3"><img src="Screenshots/ipad.jpg" alt="Discord su iPad"><br><sub>Motore Henge: Discord su iPad</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><img src="Screenshots/macs.png" alt="Macs"><br><sub>Macs</sub></td>
-    <td align="center" width="33%"><img src="Screenshots/trackpad.png" alt="Trackpad"><br><sub>Trackpad</sub></td>
-    <td align="center" width="33%"><img src="Screenshots/install.png" alt="Installazione di macOS"><br><sub>Installazione di macOS</sub></td>
-  </tr>
-</table>
-
-<sub>Schermate di Henge, il motore di Henge X; l'interfaccia di Henge X aggiunge il deck Laptop.</sub>
+```sh
+python3 tools/icon/render_macos.py tools/icon/husk_leaf.json tools/icon/squircle.png ios/Henge/Assets.xcassets/AppIcon.appiconset
+```
 
 ## 15. Crediti e licenze
 
-- **Henge** — [Leviidev/Henge](https://github.com/Leviidev/Henge) e i fork della comunità: motore, app, installazione.
-- **Husk** — [Leviidev/Husk](https://github.com/Leviidev/Husk): JIT, log, abbinamento, idea dell'icona.
-- **WindowsiOS X** — [WindowsiOS X](https://github.com/iamgasgass/actionsrunner-builds/tree/claude/nice-johnson-xmx741): deck Laptop, sensore cerniera, profilo del
-  dispositivo, struttura di questo README; a sua volta da [ammaarreshi/WindowsiOS](https://github.com/ammaarreshi/WindowsiOS).
-- **StikJIT / StikDebug** (MPL-2.0, idevice MIT), **idevicerestore, libimobiledevice, libirecovery, usbmuxd,
-  libplist** (LGPL/GPL), **QEMU** `vmapple` come riferimento.
+- **[Henge](https://github.com/Leviidev/Henge)** di **Leviidev** e dei fork della comunità: motore, app,
+  installazione sul dispositivo. Henge X è un fork di Henge e ne conserva la storia: le modifiche dei fork sono
+  raccolte in [docs/CHANGELOG-Henge.md](docs/CHANGELOG-Henge.md).
+- **[Husk](https://github.com/Leviidev/Husk)** di Leviidev: JIT su iOS, abbinamento sul dispositivo, log, la foglia
+  dell'icona.
+- **StikJIT / StikDebug** (MPL-2.0; idevice MIT), **idevicerestore, libimobiledevice, libirecovery, usbmuxd,
+  libplist**, e **QEMU** (`hw/vmapple`) come riferimento.
 
-Licenza **GPL-2.0-or-later**: l'app include usbmuxd (GPLv2 o GPLv3) e codice di Husk (GPL-2.0-or-later), quindi
-il binario è un'opera GPL combinata e non può andare sull'App Store. Vedi [docs/licensing.md](docs/licensing.md).
+Licenza **GPL-2.0-or-later**. L'app include usbmuxd (GPLv2 o GPLv3) e codice di Husk, quindi il binario è
+un'opera GPL combinata e non può andare sull'App Store. Vedi [docs/licensing.md](docs/licensing.md).
 
 **macOS e la boot ROM del Mac sono di Apple e non fanno parte di Henge X**: l'app li scarica da Apple durante
-l'installazione. macOS, Mac, iPhone, iPad, Safari, Finder, Spotlight e Mission Control sono marchi di Apple Inc.;
-Windows è un marchio di Microsoft. Questo progetto non è affiliato né all'una né all'altra.
+l'installazione. macOS, Mac, iPhone, iPad, Safari e Mission Control sono marchi di Apple Inc. Questo progetto
+non è affiliato ad Apple.
