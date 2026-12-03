@@ -1,11 +1,16 @@
 # Changelog — Henge X
 
-Copia di **WindowsiOS X** (branch `claude/nice-johnson-xmx741`) con **macOS al posto di Windows 11**, sul motore
-di [Henge](https://github.com/Leviidev/Henge) (branch `henge` di questo repository, commit `252f482`).
+Copia di **WindowsiOS X** ([WindowsiOS X](https://github.com/iamgasgass/actionsrunner-builds/tree/claude/nice-johnson-xmx741)) con **macOS al posto di Windows 11**, sul motore
+di [Henge](https://github.com/Leviidev/Henge) ([branch `henge`](https://github.com/iamgasgass/actionsrunner-builds/tree/henge) di `iamgasgass/actionsrunner-builds`, commit `252f482`).
 La cronologia del motore è in [docs/CHANGELOG-Henge.md](docs/CHANGELOG-Henge.md). Installazione, funzionamento
 e limiti sono descritti nel [README](README.md).
 
 ## Non pubblicata
+
+### Nuovo repository
+- Il progetto si trova ora in **`iamgasgass/Henge-X`**, il fork di Leviidev/Henge: la sua storia (Leviidev/Henge fino a
+  `7b55730`) prosegue con le correzioni del branch `henge` e con tutti i commit di Henge X, con autori e messaggi
+  originali. Prima era nel branch `claude/quirky-turing-ag8sgw` di `iamgasgass/actionsrunner-builds`.
 
 ### Henge ALT come il video, modalità chiara originale, Xcode 27.2
 - **Henge ALT**: tastiera ricostruita dal fotogramma più nitido del video, misurando il profilo di un tasto pixel per

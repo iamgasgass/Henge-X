@@ -13,10 +13,10 @@ Si installa direttamente sul telefono, dai server di Apple.
 
 ---
 
-> **In una riga:** Henge X è la copia di [WindowsiOS X](../../tree/claude/nice-johnson-xmx741) (branch
-> `claude/nice-johnson-xmx741`) in cui **Windows 11 è sostituito da macOS** in ogni sua parte: sistema ospite,
+> **In una riga:** Henge X è la copia di [WindowsiOS X](https://github.com/iamgasgass/actionsrunner-builds/tree/claude/nice-johnson-xmx741) (branch
+> `claude/nice-johnson-xmx741` di `iamgasgass/actionsrunner-builds`) in cui **Windows 11 è sostituito da macOS** in ogni sua parte: sistema ospite,
 > installazione, tastiera, scorciatoie, icona, nomi. Il motore che fa girare macOS è quello di
-> [Henge](https://github.com/Leviidev/Henge) (branch `henge` di questo repository), l'unico che emula la
+> [Henge](https://github.com/Leviidev/Henge) ([branch `henge`](https://github.com/iamgasgass/actionsrunner-builds/tree/henge) di `iamgasgass/actionsrunner-builds`; questo repository è il fork `iamgasgass/Henge-X` di Leviidev/Henge e ne conserva la storia), l'unico che emula la
 > piattaforma *vmapple* su cui macOS per Apple silicon si avvia.
 
 ## Indice
@@ -62,7 +62,7 @@ integrato** nell'app (iOS 26 o successivo, abbinamento sul dispositivo).
 | :--- | :--- | :--- |
 | Sistema ospite | Windows 11 Pro ARM64 | **macOS** 13.6 – 27.2 (consigliato **Sequoia 15.6.1**) |
 | Piattaforma virtuale | PC UEFI (EDK2, ACPI, NVMe, xHCI, HDA) | **Mac virtuale `vmapple`** (AVPBooter, iBoot, VirtIO, GPU paravirtuale Apple) |
-| Motore | WindowsiOS (`ammaarreshi/WindowsiOS`) | **Henge** (`Leviidev/Henge`), con le correzioni del branch `henge` |
+| Motore | WindowsiOS (`ammaarreshi/WindowsiOS`) | **Henge** (`Leviidev/Henge`), con le correzioni del [branch `henge`](https://github.com/iamgasgass/actionsrunner-builds/tree/henge) di `iamgasgass/actionsrunner-builds` |
 | Download | ESD dal catalogo Microsoft, HTTP + SHA-1 | **immagine di ripristino (IPSW) dai server Apple**, HTTPS, con ripresa |
 | Installazione | disco WinPE scritto sull'iPhone (wimlib + FatFs), `startnet.cmd`, `unattend.xml` | **ripristino come su un Mac vero**: modalità DFU, `idevicerestore`, firma personalizzata da Apple (TSS) |
 | Firmware | EDK2 di QEMU, incluso nell'app | **boot ROM di Apple scaricata da Apple** all'installazione, verificata con SHA-256, mai inclusa nell'app |
@@ -359,7 +359,7 @@ screenshot.
 ## 14. Il motore (da Henge)
 
 Le parti difficili sono di [Leviidev/Henge](https://github.com/Leviidev/Henge) e dei suoi fork della comunità
-(raccolti nel branch `henge`, vedi [docs/CHANGELOG-Henge.md](docs/CHANGELOG-Henge.md)) e restano invariate:
+(raccolti nel [branch `henge`](https://github.com/iamgasgass/actionsrunner-builds/tree/henge) di `iamgasgass/actionsrunner-builds`, vedi [docs/CHANGELOG-Henge.md](docs/CHANGELOG-Henge.md)) e restano invariate:
 
 - **traduttore a blocchi** ARM64 → ARM64: la maggior parte delle istruzioni viene copiata; si riscrivono
   load/store (MMU con TLB in linea), salti, registri di sistema, eccezioni e autenticazione dei puntatori;
@@ -391,7 +391,7 @@ Architettura: [docs/architecture.md](docs/architecture.md). Spegnimento: [docs/g
 
 - **Henge** — [Leviidev/Henge](https://github.com/Leviidev/Henge) e i fork della comunità: motore, app, installazione.
 - **Husk** — [Leviidev/Husk](https://github.com/Leviidev/Husk): JIT, log, abbinamento, idea dell'icona.
-- **WindowsiOS X** — branch `claude/nice-johnson-xmx741`: deck Laptop, sensore cerniera, profilo del
+- **WindowsiOS X** — [WindowsiOS X](https://github.com/iamgasgass/actionsrunner-builds/tree/claude/nice-johnson-xmx741): deck Laptop, sensore cerniera, profilo del
   dispositivo, struttura di questo README; a sua volta da [ammaarreshi/WindowsiOS](https://github.com/ammaarreshi/WindowsiOS).
 - **StikJIT / StikDebug** (MPL-2.0, idevice MIT), **idevicerestore, libimobiledevice, libirecovery, usbmuxd,
   libplist** (LGPL/GPL), **QEMU** `vmapple` come riferimento.
